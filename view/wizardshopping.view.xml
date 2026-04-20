@@ -1,0 +1,102 @@
+<mvc:View controllerName="shopping.controller.wizardshopping"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="Shopping">
+<content>
+
+     <Wizard id="wizard">
+
+ <WizardStep id="step1" title="Personal Details" validated="false">
+ 
+ <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+
+<Label id="_IDGenLabel" text="Full Name"/>
+<Input id="_IDGenInput" required="true" liveChange=".onValidateStep1"/>
+ 
+<Label id="_IDGenLabel1" text="Email"/>
+<Input id="_IDGenInput1" required="true" liveChange=".onValidateStep1"/>
+ 
+<Label id="_IDGenLabel2" text="Phone"/>
+<Input id="_IDGenInput2" required="true" liveChange=".onValidateStep1"/>
+
+</VBox>
+ 
+</WizardStep>
+ 
+
+<WizardStep id="step2" title="Address" validated="false">
+ 
+<VBox id="_IDGenVBox1" class="sapUiSmallMargin">
+
+<Label id="_IDGenLabel3" text="House / Street"/>
+<Input id="_IDGenInput3" required="true" liveChange=".onValidateStep2"/>
+ 
+<Label id="_IDGenLabel4" text="City"/>
+<Input id="_IDGenInput4" required="true" liveChange=".onValidateStep2"/>
+ 
+<Label id="_IDGenLabel5" text="State"/>
+<Input id="_IDGenInput5"  liveChange=".onValidateStep2"/>
+ 
+<Label id="_IDGenLabel6" text="Pincode"/>
+<Input id="_IDGenInput6" required="true" liveChange=".onValidateStep2"/>
+
+</VBox>
+ 
+</WizardStep>
+ 
+               
+<WizardStep 
+    id="step3" 
+    title="Payment Mode" 
+    validated="false"
+    nextStep="false">
+
+<VBox id="_IDGenVBox2" class="sapUiSmallMargin">
+
+<Label id="_IDGenLabel7" text="Select Payment Mode"/>
+
+<RadioButtonGroup
+    id="paymentGroup"
+    select=".onValidateStep3">
+
+<buttons>
+<RadioButton id="_IDGenRadioButton1" text="Cash on Delivery"/>
+<RadioButton id="_IDGenRadioButton2" text="UPI"/>
+<RadioButton id="_IDGenRadioButton3" text="Card"/>
+</buttons>
+
+</RadioButtonGroup>
+
+<Button
+    id="reviewBtn"
+    text="Review"
+    type="Emphasized"
+    visible="false"
+    press=".onReview"/>
+
+</VBox>
+</WizardStep>
+ 
+<WizardStep id="_IDGenWizardStep"   title="Review">
+
+<VBox id="_IDGenVBox3" class="sapUiSmallMargin">
+
+<Text id="_IDGenText" text="Name: {/name}"/>
+<Text id="_IDGenText1" text="Email: {/email}"/>
+<Text id="_IDGenText2" text="Phone: {/phone}"/>
+<Text id="_IDGenText3" text="Address: {/street}, {/city}, {/state} - {/pincode}"/>
+<Text id="_IDGenText4" text="Payment: {/paymentMode}"/>
+
+<Button id="_IDGenButton1" text="Place Order"  press=".onSubmit"/>
+
+</VBox>
+ 
+</WizardStep>
+ 
+</Wizard>
+ 
+</content>
+ 
+</Page>
+</mvc:View>
